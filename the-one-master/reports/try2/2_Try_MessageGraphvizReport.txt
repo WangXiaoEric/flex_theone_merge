@@ -1,0 +1,7 @@
+/* scenario 2_Try
+3 messages delivered at sim time 100000.00000133288 */
+digraph msggraph {
+	c3->c6;
+	c3->c6;
+	c3->c6->c8->c7;
+}

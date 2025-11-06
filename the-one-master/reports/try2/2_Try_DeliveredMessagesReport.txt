@@ -1,0 +1,4 @@
+# time  ID  size  hopcount  deliveryTime  fromHost  toHost  remainingTtl  isResponse  path
+47037.9000 MMMPREFIX5 500182 1 1686.9000 c3 c6 8971 N c3->c6
+47040.0000 MMMPREFIX4 500271 1 10780.0000 c3 c6 8820 N c3->c6
+55498.2000 MMMPREFIX1 500439 3 46416.2000 c3 c7 8226 N c3->c6->c8->c7

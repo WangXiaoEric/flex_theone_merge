@@ -1,0 +1,199 @@
+#
+# Default settings for the simulation
+#
+
+## Scenario settings
+Scenario.name = 2_Try
+Scenario.simulateConnections = true
+Scenario.updateInterval = 0.1
+# 43200s == 12h
+Scenario.endTime = 100000
+
+## Interface-specific settings:
+# type : which interface class the interface belongs to
+# For different types, the sub-parameters are interface-specific
+# For SimpleBroadcastInterface, the parameters are:
+# transmitSpeed : transmit speed of the interface (bytes per second)
+# transmitRange : range of the interface (meters)
+
+# "Bluetooth" interface for all nodes
+btInterface.type = SimpleBroadcastInterface
+# Transmit speed of 2 Mbps = 250kBps
+btInterface.transmitSpeed = 250k
+btInterface.transmitRange = 100
+
+# High speed, long range, interface for group 4
+highspeedInterface.type = SimpleBroadcastInterface
+highspeedInterface.transmitSpeed = 10M
+highspeedInterface.transmitRange = 1000
+
+# Define 2 different node groups  这里可以进行特殊设定，譬如UAT 譬如车辆， 譬如 无人机；
+Scenario.nrofHostGroups = 2
+
+## Group-specific settings:
+# groupID : Group's identifier. Used as the prefix of host names
+# nrofHosts: number of hosts in the group
+# movementModel: movement model of the hosts (valid class name from movement package)
+# waitTime: minimum and maximum wait times (seconds) after reaching destination
+# speed: minimum and maximum speeds (m/s) when moving on a path
+# bufferSize: size of the message buffer (bytes)
+# router: router used to route messages (valid class name from routing package)
+# activeTimes: Time intervals when the nodes in the group are active (start1, end1, start2, end2, ...)
+# msgTtl : TTL (minutes) of the messages created by this host group, default=infinite
+
+## Group and movement model specific settings
+# pois: Points Of Interest indexes and probabilities (poiIndex1, poiProb1, poiIndex2, poiProb2, ... )
+#       for ShortestPathMapBasedMovement
+# okMaps : which map nodes are OK for the group (map file indexes), default=all
+#          for all MapBasedMovent models
+# routeFile: route's file path - for MapRouteMovement
+# routeType: route's type - for MapRouteMovement
+
+
+# Common settings for all groups
+Group.movementModel = ShortestPathMapBasedMovement
+Group.router = EpidemicRouter
+Group.bufferSize = 5M
+Group.waitTime = 0, 120
+# All nodes have the bluetooth interface
+Group.nrofInterfaces = 1
+Group.interface1 = btInterface
+# Walking speeds
+Group.speed = 4, 5
+# Message TTL of 300 minutes (5 hours)
+Group.msgTtl = 9000
+
+Group.nrofHosts = 8
+
+# group1 (pedestrians) specific settings
+Group1.groupID = p
+Group1.nrofHosts = 2
+Group1.speed = 0.1, 0.11
+Group1.movementModel = LinearMovement
+Group1.LinearMovement.startLocation = 2550,10
+Group1.LinearMovement.endLocation = 2600,667
+Group1.LinearMovement.initLocType = 0
+Group1.LinearMovement.targetType = 0
+
+
+# group2 specific settings
+Group2.groupID = c
+# cars can drive only on roads  作用：指定节点可以移动的地图元素类型。例如，如果设置为 1，则节点只能在地图中索引为 1 的元素上移动。
+Group2.okMaps = 1
+# 10-50 km/h
+# Group2.speed = 0.4, 0.5
+Group2.speed = 0.1, 0.2
+
+
+
+
+## Message creation parameters
+# How many event generators
+Events.nrof = 1
+# Class of the first event generator
+Events1.class = MessageEventGenerator
+# (following settings are specific for the MessageEventGenerator class)
+# Creation interval in seconds (one new message every 25 to 35 seconds)
+Events1.interval = 9000,9100
+# Message sizes (500kB - 1MB)
+Events1.size = 500k,501k
+# range of message source/destination addresses
+
+# Senderaddress range, 值得注意的是，包含下限但不包含上限，即[0, 126)
+# Events1.hosts = 0,1
+Events1.hosts = 2, 4
+# receiver address range，同样，包含下限但不包含上限。若没有设置，被视为与hosts同
+# Events1.tohosts = 1, 2
+Events1.tohosts = 6, 8
+# Message ID prefix
+Events1.prefix = MMMPREFIX
+
+## Movement model settings
+# seed for movement models' pseudo random number generator (default = 0)
+MovementModel.rngSeed = 1
+# World's size for Movement Models without implicit size (width, height; meters)
+# MovementModel.worldSize = 4500, 3400
+MovementModel.worldSize = 4500, 3400
+# How long time to move hosts in the world before real simulation
+MovementModel.warmup = 100
+
+## Map based movement -movement model specific settings
+MapBasedMovement.nrofMapFiles = 4
+
+MapBasedMovement.mapFile1 = data/roads.wkt
+MapBasedMovement.mapFile2 = data/main_roads.wkt
+MapBasedMovement.mapFile3 = data/pedestrian_paths.wkt
+MapBasedMovement.mapFile4 = data/shops.wkt
+
+## Reports - all report names have to be valid report classes
+
+# how many reports to load
+Report.nrofReports = 22
+# length of the warm up period (simulated seconds)
+Report.warmup = 0
+# default directory of reports (can be overridden per Report with output setting)
+Report.reportDir = reports/try2
+# Report classes to load
+# Report.report1 = MessageStatsReport
+# Report.report2 = ContactTimesReport
+# Report.report3 = DTN2Reporter
+
+Report.report1 = AdjacencyGraphvizReport
+Report.report2 = BufferOccupancyReport
+Report.report3 = ConnectivityDtnsim2Report
+Report.report4 = ConnectivityONEReport
+Report.report5 = ContactsDuringAnICTReport
+Report.report6 = ContactsPerHourReport
+Report.report7 = ContactTimesReport
+Report.report8 = CreatedMessagesReport
+Report.report9 = DeliveredMessagesReport
+Report.report10 = DistanceDelayReport
+Report.report11 = EncountersVSUniqueEncountersReport
+Report.report12 = EventLogReport
+Report.report13 = MessageDelayReport
+Report.report14 = MessageDeliveryReport
+Report.report15 = MessageGraphvizReport
+Report.report16 = MessageReport
+Report.report17 = MessageStatsReport
+Report.report18 = MovementListenerTestReport
+Report.report19 = MovementNs2Report
+Report.report20 = PingAppReporter
+Report.report21 = TotalEncountersReport
+Report.report22 = UniqueEncountersReport
+#Report.report26 = ConnectivityReportConnector
+#Report.report17 = MessageLocationReport
+#Report.report22 = SamplingReport
+#Report.report22 = SnapshotReport
+#Report.report11 = DTN2Reporter
+
+
+
+
+
+
+## Default settings for some routers settings
+ProphetRouter.secondsInTimeUnit = 30
+SprayAndWaitRouter.nrofCopies = 6
+SprayAndWaitRouter.binaryMode = true
+
+## Optimization settings -- these affect the speed of the simulation
+## see World class for details.
+Optimization.cellSizeMult = 5
+Optimization.randomizeUpdateOrder = true
+
+
+## GUI settings
+
+# GUI underlay image settings
+GUI.UnderlayImage.fileName = data/helsinki_underlay.png
+# Image offset in pixels (x, y)
+GUI.UnderlayImage.offset = 64, 20
+# Scaling factor for the image
+GUI.UnderlayImage.scale = 4.75
+# Image rotation (radians)
+GUI.UnderlayImage.rotate = -0.015
+
+# how many events to show in the log panel (default = 30)
+GUI.EventLogPanel.nrofEvents = 100
+# Regular Expression log filter (see Pattern-class from the Java API for RE-matching details)
+#GUI.EventLogPanel.REfilter = .*p[1-9]<->p[1-9]$

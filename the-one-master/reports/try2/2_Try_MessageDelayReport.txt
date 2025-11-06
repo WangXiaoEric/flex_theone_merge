@@ -1,0 +1,4 @@
+# messageDelay  cumulativeProbability
+1686.9000 0.0909
+10780.0000 0.1818
+46416.2000 0.2727
